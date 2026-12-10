@@ -1,11 +1,20 @@
+/* Couleurs reprises du CV */
+:root {
+    --rouge: #FF3131;   /* rouge du CV */
+    --blanc: #FFFFFF;
+    --noir: #1A1A1A;    /* texte sombre du CV */
+    --fond: #F3EFEE;    /* gris clair chaud pour le fond des pages */
+    --sombre: #2B2B2B;  /* fond sombre pour faire ressortir le CV */
+}
+
 /* index.html */
 
 body {
     margin: 0;
     font-size: 16px;
-    color: #f1ebeb;
+    color: var(--noir);
     font-family:Verdana, Arial;
-    background-color: #98B9F2;
+    background-color: var(--fond);
 }
 
 .navigation {
@@ -15,6 +24,16 @@ body {
     max-width: 420px;
     width: 100%;
     margin: 16px auto; 
+}
+
+.navigation a {
+    color: var(--noir);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navigation a:hover {
+    color: var(--rouge);
 }
 
 .navigation-gauche {
@@ -32,7 +51,7 @@ body {
 }
 
 .Titre { /* Titres Bienvenue */
-    color:#6092e8;
+    color: var(--rouge);
     font-size: 48px;
     font-family:Verdana, Arial;
 }
@@ -46,12 +65,15 @@ body {
 }
 
 .section2 {
-    background-color: #6092e8;
+    background-color: var(--sombre); /* Contraste avec le rouge du CV. */
+    padding-top: 40px;
 }
 
 .cv_img {
     margin-left: 25%;
     margin-top: 25px;
+    border-radius: 6px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5); /* Detache le CV du fond. */
 }
 
 .button_download {
@@ -61,8 +83,11 @@ body {
 }
 
 .button {
-    background-color: #98B9F2;
-    color: #6092e8;
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    background-color: var(--rouge);
+    color: var(--blanc);
     padding: 10px 20px;
     border: none;
     border-radius: 12px;
@@ -71,15 +96,20 @@ body {
 
 .background-retour {
     width: 100%;
-    background-color: #6092e8;
+    background-color: var(--sombre);
 }
 
 .section-exp1 {
-    background-color: #98B9F2;
+    background-color: var(--fond);
 }
 
 .section-exp2 {
-    background-color: #6092e8;
+    background-color: var(--sombre);
+    color: var(--blanc); /* Texte clair sur fond sombre. */
+}
+
+.section-exp2 a:not(.ahref-exp):not(.ahref-prj) {
+    color: var(--blanc);
 }
 
 .Titre-exp {
@@ -102,20 +132,15 @@ body {
 }
 
 .ahref-exp {
-    color: #6092e8;
-    background-color: #98B9F2;
+    color: var(--blanc);
+    background-color: var(--rouge);
+    text-decoration: none;
     border-radius: 12px;
     padding: 9px;
 }
 
-.h2-exp {
-    color:#98B9F2;
-    font-size: 30px;
-    font-family:Verdana, Arial;
-}
-
-.h2-prj2 {
-    color:#98B9F2;
+.h2 {
+    color: var(--rouge);
     font-size: 30px;
     font-family:Verdana, Arial;
 }
@@ -131,8 +156,9 @@ body {
 }
 
 .ahref-prj {
-    color: #6092e8;
-    background-color: #98B9F2;
+    color: var(--blanc);
+    background-color: var(--rouge);
+    text-decoration: none;
     border-radius: 12px;
     padding: 9px;
 }
@@ -143,4 +169,390 @@ body {
 
 .div-contacts {
     padding: 220px;
+}
+
+.h2-veille {
+    text-align: center;
+    font-size: 24px;
+    text-decoration: underline;
+}
+/* Veille.html - cartes d'articles */
+
+.liste-veille {
+    display: flex;
+    flex-direction: column; /* Une carte en dessous de l'autre. */
+    gap: 30px;
+    max-width: 800px;
+    margin: 40px auto 80px auto;
+    padding: 0 20px;
+}
+
+.card {
+    display: flex;
+    background-color: var(--blanc);
+    border-radius: 12px;
+    overflow: hidden; /* Arrondit aussi les coins de l'image. */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    border-left: 6px solid var(--rouge);
+}
+
+.card-img {
+    width: 320px;
+    min-width: 320px;
+    aspect-ratio: 16 / 9; /* Format des images d'articles. */
+    object-fit: contain; /* Affiche l'image en entier, sans la couper. */
+    background-color: var(--noir); /* Comble les bords si l'image ne remplit pas tout. */
+}
+
+.card-contenu {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 22px;
+}
+
+.card-date {
+    color: var(--rouge);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.card-titre {
+    margin: 8px 0;
+    font-size: 20px;
+}
+
+.card-texte {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+}
+
+.card-lien {
+    align-self: flex-start;
+    color: var(--blanc);
+    background-color: var(--rouge);
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+.card-lien:hover {
+    background-color: var(--noir);
+}
+
+/* Image qui remplit tout le cadre (recadree), comme avant. */
+.card-img-remplie {
+    object-fit: cover;
+}
+
+@media (max-width: 650px) {
+    .card {
+        flex-direction: column; /* Image au-dessus du texte sur petit ecran. */
+    }
+    .card-img {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+}
+
+/* Contacts.html */
+
+.section-contacts {
+    background-color: var(--sombre);
+    padding: 70px 20px 90px 20px;
+    min-height: 50vh;
+}
+
+.intro-contacts {
+    text-align: center;
+    color: var(--blanc);
+    font-size: 18px;
+    margin: 0 0 45px 0;
+}
+
+.liste-contacts {
+    display: flex;
+    flex-wrap: wrap; /* Les cartes passent a la ligne sur petit ecran. */
+    justify-content: center;
+    gap: 25px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.carte-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 290px;
+    box-sizing: border-box; /* Le padding est compris dans la largeur. */
+    padding: 30px 20px;
+    background-color: var(--blanc);
+    color: var(--noir);
+    text-decoration: none;
+    border-radius: 12px;
+    border-top: 6px solid var(--rouge);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s;
+}
+
+.carte-contact:hover {
+    transform: translateY(-6px); /* Petite animation au survol. */
+}
+
+.icone-contact {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--rouge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.icone-contact svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--blanc);
+}
+
+.carte-contact h2 {
+    color: var(--rouge);
+    font-size: 22px;
+    margin: 0 0 10px 0;
+}
+
+.carte-contact p {
+    margin: 0 0 18px 0;
+    font-size: 15px;
+    word-break: break-all; /* Evite que l'email depasse de la carte. */
+    text-align: center;
+}
+
+.bouton-contact {
+    color: var(--blanc);
+    background-color: var(--rouge);
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+/* Projets.html */
+
+.section-projets {
+    background-color: var(--sombre);
+    padding: 60px 20px 90px 20px;
+}
+
+.bloc-projets {
+    max-width: 900px;
+    margin: 0 auto 55px auto;
+}
+
+.titre-categorie {
+    color: var(--rouge);
+    font-size: 26px;
+    margin: 0 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--rouge);
+}
+
+.carte-projet {
+    display: flex;
+    background-color: var(--blanc);
+    border-radius: 12px;
+    overflow: hidden;
+    border-left: 6px solid var(--rouge);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.carte-projet-img {
+    width: 260px;
+    min-width: 260px;
+    object-fit: cover;
+    background-color: var(--fond);
+}
+
+.carte-projet-contenu {
+    display: flex;
+    flex-direction: column;
+    padding: 25px 28px;
+}
+
+.carte-projet-cadre {
+    color: var(--rouge);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.carte-projet-contenu h3 {
+    margin: 8px 0 10px 0;
+    font-size: 24px;
+}
+
+.carte-projet-contenu p {
+    margin: 0 0 15px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.etiquette {
+    background-color: var(--fond);
+    border: 1px solid var(--rouge);
+    color: var(--noir);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+.bouton-projet {
+    align-self: flex-start;
+    color: var(--blanc);
+    background-color: var(--rouge);
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.bouton-projet:hover {
+    background-color: var(--noir);
+}
+
+.carte-vide {
+    border: 2px dashed rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+    font-style: italic;
+}
+
+@media (max-width: 650px) {
+    .carte-projet {
+        flex-direction: column;
+    }
+    .carte-projet-img {
+        width: 100%;
+        min-width: 0;
+        height: 180px;
+    }
+}
+
+/* index.html - accueil */
+
+.accueil-hero {
+    text-align: center;
+    padding: 110px 20px 120px 20px;
+}
+
+.accueil-bienvenue {
+    font-size: 18px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.accueil-nom {
+    color: var(--rouge);
+    font-size: 64px;
+    margin: 15px 0;
+}
+
+.accueil-sous-titre {
+    font-size: 18px;
+    margin: 0 0 35px 0;
+}
+
+.accueil-boutons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.bouton-plein,
+.bouton-contour {
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-weight: bold;
+    font-size: 14px;
+    border: 2px solid var(--rouge);
+}
+
+.bouton-plein {
+    background-color: var(--rouge);
+    color: var(--blanc);
+}
+
+.bouton-contour {
+    color: var(--rouge);
+}
+
+.bouton-plein:hover,
+.bouton-contour:hover {
+    background-color: var(--noir);
+    border-color: var(--noir);
+    color: var(--blanc);
+}
+
+.section-cv {
+    background-color: var(--sombre);
+    padding: 70px 20px 90px 20px;
+    text-align: center;
+}
+
+.section-cv h2 {
+    color: var(--rouge);
+    font-size: 30px;
+    margin: 0 0 35px 0;
+}
+
+.cv-image {
+    width: 100%;
+    max-width: 650px;
+    border-radius: 8px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+}
+
+.section-cv .accueil-boutons {
+    margin-top: 35px;
+}
+
+/* Experiences.html */
+
+.infos-stage {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 15px;
+    margin: 0 0 20px 0;
+    font-size: 15px;
+}
+
+.infos-stage dt {
+    font-weight: bold;
+    color: var(--rouge);
+}
+
+.infos-stage dd {
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    .accueil-nom {
+        font-size: 42px;
+    }
 }
