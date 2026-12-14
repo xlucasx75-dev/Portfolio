@@ -556,3 +556,79 @@ body {
         font-size: 42px;
     }
 }
+
+/* Espace entre plusieurs cartes d'une meme categorie (Projets, TechSolutions) */
+.bloc-projets .carte-projet + .carte-projet {
+    margin-top: 25px;
+}
+
+.intro-projet {
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    color: var(--blanc);
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.lien-retour {
+    display: inline-block;
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.lien-retour:hover {
+    color: var(--rouge);
+}
+
+/* TechSolutions.html - deux cartes cote a cote, cliquables */
+.grille-deux {
+    display: flex;
+    flex-wrap: wrap; /* L'une sous l'autre sur petit ecran. */
+    gap: 30px;
+}
+
+.carte-pdf {
+    flex: 1 1 380px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--blanc);
+    color: var(--noir);
+    text-decoration: none;
+    border-radius: 12px;
+    overflow: hidden;
+    border-top: 6px solid var(--rouge);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s;
+}
+
+.carte-pdf:hover {
+    transform: translateY(-6px);
+}
+
+.carte-pdf img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: var(--fond);
+}
+
+.carte-pdf .carte-projet-contenu {
+    flex: 1;
+}
+
+.carte-pdf .bouton-projet:hover {
+    background-color: var(--rouge);
+}
+
+.carte-pdf:hover .bouton-projet {
+    background-color: var(--noir);
+}
+
+/* Le fond sombre va jusqu en bas de l ecran meme si la page est courte. */
+.section-projets {
+    min-height: calc(100vh - 330px);
+    box-sizing: border-box;
+}
